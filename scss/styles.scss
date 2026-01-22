@@ -1,0 +1,78 @@
+@import "colors";
+
+// MIXINS (required)
+@mixin flex-center-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin panel-text {
+  text-align: center;
+  width: 70%;
+  line-height: 1.6;
+}
+
+// Global
+* {
+  color: $white;          
+  font-size: 1.2rem;
+  box-sizing: border-box;
+}
+
+.container {
+  background-color: $yellow-bg; 
+  border: 1px solid #000;
+  display: flex;
+  height: 500px;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: 1em;
+  width: 50%;
+
+  // NESTING
+  .left {
+    background-color: $green-dark;
+    height: 100%;
+    width: 69%;
+    position: relative;
+
+    @include flex-center-col; 
+
+    p {
+      @include panel-text; 
+    }
+  }
+
+  .right {
+    background-color: $green-light;
+    height: 100%;
+    position: relative;
+    width: 29%;
+
+    @include flex-center-col; 
+
+    p {
+      @include panel-text; 
+      margin-bottom: 1.25em;
+    }
+
+    .button {
+      background-color: $lime-btn; 
+      color: $green-dark;         
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 7em;
+      height: 2.5em;
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 0.5em 2em;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-50%, -120%);
+    }
+  }
+}
